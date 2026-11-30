@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FloraDesk — Gestion de pépinière, suivi d'inventaire et météo agricole en temps réel."
+    />
+    <title>FloraDesk — Gestion de Pépinière &amp; Météo Agricole</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dist/output.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body
+    class="nouveau-canvas bg-[#FFFFF0] text-[#1A2626] font-['Plus_Jakarta_Sans',sans-serif] min-h-screen flex flex-col justify-between antialiased selection:bg-[#008080] selection:text-[#FFFFF0]"
+  >
+    <header class="bg-[#008080] text-[#FFFFF0] sticky top-0 z-50 border-b-2 border-[#CFB53B] shadow-md">
+      <!-- Checkbox cachée pour le menu mobile en pur CSS -->
+      <input type="checkbox" id="menu-toggle" class="peer hidden" />
+      <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 h-16 md:h-18 flex items-center justify-between">
+        <!-- Emblème Floral & Logo FloraDesk -->
+        <a
+          href="#top"
+          class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#CFB53B] rounded-lg"
+          aria-label="FloraDesk - Accueil"
+        >
+          <div
+            class="bg-[#FFFFF0] w-10 h-10 rounded-full border-2 border-[#CFB53B] flex items-center justify-center shadow-xs shrink-0 transition-transform duration-300 group-hover:scale-105"
+          >
+            <svg
+              class="w-6 h-6 text-[#008080]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 21V9m0 0c-3.8 0-6.5-2.5-6.5-6 3.8 0 6.5 2.5 6.5 6zm0 0c3.8 0 6.5-2.5 6.5-6-3.8 0-6.5 2.5-6.5 6zm0 5c-2.5 0-4.5 1.5-4.5 3.5M12 14c2.5 0 4.5 1.5 4.5 3.5"
+              />
+            </svg>
+          </div>
+          <div>
+            <span
+              class="font-['Cormorant_Garamond',serif] font-bold text-2xl tracking-wide text-[#FFFFF0] block leading-none"
+            >
+              FloraDesk
+            </span>
+            <span class="text-[11px] text-[#FFFDD0]/90 tracking-[0.16em] uppercase block mt-0.5">
+              Pépinière &amp; Météo
+            </span>
+          </div>
+        </a>
+        <!-- Navigation Desktop & Tablette -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Navigation principale">
+          <a href="#dashboard" class="text-[#FFFFF0] font-semibold border-b-2 border-[#CFB53B] pb-1 transition-colors">
+            Tableau de bord
+          </a>
+          <a
+            href="#catalogue"
+            class="text-[#FFFDD0]/85 hover:text-[#FFFFF0] border-b-2 border-transparent hover:border-[#E0B0FF] pb-1 transition-colors"
+          >
+            Inventaire
+          </a>
+          <a
+            href="#formulaire-plante"
+            class="bg-[#FFFDD0] hover:bg-[#FFFFF0] text-[#008080] border border-[#CFB53B] px-4 py-2 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm font-semibold shadow-xs transition-all"
+          >
+            + Ajouter une plante
+          </a>
+        </nav>
+        <!-- Bouton Burger / Fermer (Mobile) -->
+        <label
+          for="menu-toggle"
+          class="md:hidden p-1.5 text-[#FFFFF0] border border-[#CFB53B]/70 rounded-lg cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#CFB53B]"
+          aria-label="Ouvrir le menu"
+        >
+          <svg
+            class="w-6 h-6 block peer-checked:hidden"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg
+            class="w-6 h-6 hidden peer-checked:block"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </label>
+      </div>
+      <!-- Menu Mobile déroulant -->
+      <nav
+        aria-label="Navigation mobile"
+        class="hidden peer-checked:block md:hidden bg-[#006666] border-t border-[#CFB53B]/60 px-4 py-3 space-y-1.5"
+      >
+        <a
+          href="#dashboard"
+          class="block py-2 px-3 rounded-lg text-sm font-semibold bg-[#FFFFF0]/15 text-[#FFFFF0] border-l-2 border-[#CFB53B]"
+        >
+          Tableau de bord
+        </a>
+        <a
+          href="#catalogue"
+          class="block py-2 px-3 rounded-lg text-sm font-medium text-[#FFFDD0]/90 hover:text-[#FFFFF0] hover:bg-[#FFFFF0]/10"
+        >
+          Inventaire
+        </a>
+        <a
+          href="#formulaire-plante"
+          class="block py-2 px-3 rounded-lg text-sm font-semibold text-[#008080] bg-[#FFFDD0] border border-[#CFB53B] mt-2 text-center"
+        >
+          + Ajouter une plante
+        </a>
+      </nav>
+    </header>
+    <!-- 2 CONTENU PRINCIPAL   -->
+    <main id="top" class="max-w-[1280px] mx-auto px-4 md:px-8 lg:px-12 w-full flex-1 py-6 md:py-10 space-y-10">
+      <!-- Fil d'Ariane -->
+      <nav aria-label="Fil d'Ariane" class="text-xs md:text-sm text-[#005F9E]">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="#top" class="hover:text-[#008080] hover:underline">Accueil</a></li>
+          <li aria-hidden="true" class="text-[#CFB53B] font-bold">&diams;</li>
+          <li class="font-semibold text-[#008080]" aria-current="page">Gestion de Pépinière</li>
+        </ol>
+      </nav>
+      <!--  TABLEAU DE BORD KPIs + MÉTÉO AGRICOLE -->
+      <section id="dashboard" aria-labelledby="dashboard-title" class="space-y-6">
+        <!-- En-tête de section avec motif Whiplash -->
+        <div
+          class="ornate-frame stained-glass-bg bg-linear-to-r from-[#FFFFF0] via-[#FFFDD0] to-[#E0B0FF]/20 p-6 md:p-7 relative overflow-hidden"
+        >
+          <!-- Courbe Whiplash décorative -->
+          <svg
+            class="absolute -right-6 -bottom-8 w-52 h-52 text-[#CFB53B]/30 pointer-events-none"
+            viewBox="0 0 200 200"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M15 185 C 45 95, 115 145, 148 42 C 162 -2, 195 28, 174 74 C 154 118, 92 108, 112 175"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M48 192 C 74 132, 142 154, 174 86"
+              stroke="#008080"
+              stroke-opacity="0.3"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <circle cx="148" cy="42" r="5" fill="#E0B0FF" stroke="#CFB53B" stroke-width="1.5" />
+          </svg>
+          <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#800020] font-semibold">Conservatoire Botanique</p>
+              <h1
+                id="dashboard-title"
+                class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#008080] mt-1 leading-tight"
+              >
+                Tableau de Bord FloraDesk
+              </h1>
+              <p class="text-xs md:text-sm text-[#1A2626]/80 mt-1.5 max-w-2xl">
+                Suivi quotidien des stocks végétaux, valeur de l'herbier et conditions climatiques locales.
+              </p>
+            </div>
+            <span
+              class="text-xs font-semibold text-[#005F9E] bg-[#FFFFF0] border border-[#CFB53B] px-3.5 py-1.5 rounded-full w-fit shadow-2xs"
+            >
+              Source : plants.json
+            </span>
+          </div>
+        </div>
+        <!-- Grille KPIs (3 indicateurs clés) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6" aria-live="polite">
+          <article class="ornate-frame bg-[#FFFFF0] p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#005F9E]">Références en stock</p>
+              <p
+                id="kpi-references"
+                class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#008080] mt-1"
+              >
+                120
+              </p>
+            </div>
+            <div
+              class="w-12 h-12 rounded-full bg-[#E0B0FF]/25 border border-[#CFB53B] text-[#008080] flex items-center justify-center shrink-0"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                />
+              </svg>
+            </div>
+          </article>
+          <article class="ornate-frame bg-[#FFFFF0] p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#808000]">Unités totales</p>
+              <p
+                id="kpi-quantity"
+                class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#808000] mt-1"
+              >
+                3 412
+              </p>
+            </div>
+            <div
+              class="w-12 h-12 rounded-full bg-[#808000]/12 border border-[#CFB53B] text-[#808000] flex items-center justify-center shrink-0"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                />
+              </svg>
+            </div>
+          </article>
+          <article
+            class="ornate-frame bg-gradient-to-br from-[#FFFFF0] to-[#FFFDD0] p-5 flex items-center justify-between"
+          >
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#800020]">Valeur de l'inventaire</p>
+              <p
+                id="kpi-value"
+                class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#008080] mt-1"
+              >
+                418 650,00 DH
+              </p>
+            </div>
+            <div
+              class="w-12 h-12 rounded-full bg-[#CFB53B]/20 border border-[#CFB53B] text-[#800020] flex items-center justify-center shrink-0"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
+          </article>
+        </div>
+        <!-- Widget Météo de la Ferme (Open-Meteo) -->
+        <article aria-labelledby="weather-title" class="ornate-frame bg-[#FFFDD0]/65 p-5 md:p-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Sélection / Recherche de ville -->
+            <div class="lg:col-span-5 space-y-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rotate-45 bg-[#CFB53B] border border-[#008080]"></span>
+                <h2 id="weather-title" class="font-['Cormorant_Garamond',serif] font-bold text-2xl text-[#008080]">
+                  Météo de la Ferme
+                </h2>
+              </div>
+              <p class="text-xs text-[#1A2626]/75">
+                Choisissez la ville de la pépinière pour adapter l'arrosage quotidien.
+              </p>
+              <form id="weather-form" class="pt-1" novalidate>
+                <label for="city-input" class="sr-only">Ville de la pépinière</label>
+                <div class="flex gap-2">
+                  <input
+                    id="city-input"
+                    name="city"
+                    type="text"
+                    list="cities-list"
+                    value="Safi"
+                    placeholder="Ex. Safi, Agadir, Rabat..."
+                    aria-describedby="weather-error"
+                    aria-invalid="false"
+                    class="nouveau-input flex-1 bg-[#FFFFF0] rounded-xl px-3.5 py-2.5 text-sm text-[#1A2626]"
+                  />
+                  <button
+                    type="submit"
+                    class="nouveau-btn-primary text-sm font-semibold px-5 py-2.5 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm cursor-pointer"
+                  >
+                    Vérifier
+                  </button>
+                </div>
+                <datalist id="cities-list">
+                  <option value="Safi"></option>
+                  <option value="Youssoufia"></option>
+                  <option value="Agadir"></option>
+                  <option value="Rabat"></option>
+                  <option value="Casablanca"></option>
+                  <option value="Marrakech"></option>
+                  <option value="Meknès"></option>
+                  <option value="Nador"></option>
+                  <option value="Berkane"></option>
+                </datalist>
+                <p
+                  id="weather-error"
+                  role="alert"
+                  aria-live="polite"
+                  class="mt-1.5 text-xs text-[#800020] font-semibold hidden"
+                ></p>
+              </form>
+            </div>
+            <!-- Affichage des données météo & conseil d'entretien -->
+            <div
+              id="weather-status"
+              aria-live="polite"
+              class="lg:col-span-7 bg-[#FFFFF0] border border-[#CFB53B] rounded-xl p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs"
+            >
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-br from-[#FFFDD0] to-[#E0B0FF]/35 border border-[#CFB53B] flex items-center justify-center text-[#008080] shrink-0"
+                >
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-baseline gap-2.5">
+                    <span class="font-['Cormorant_Garamond',serif] text-3xl font-bold text-[#008080]">22 °C</span>
+                    <span
+                      class="text-xs font-semibold text-[#800020] bg-[#FFFDD0] border border-[#CFB53B]/70 px-2.5 py-0.5 rounded-full"
+                    >
+                      Safi, Maroc
+                    </span>
+                  </div>
+                  <p class="text-xs text-[#005F9E] font-medium mt-1">Vent : 14 km/h &bull; Précipitations : 0 mm</p>
+                </div>
+              </div>
+              <div
+                class="bg-[#FFFDD0]/80 border-l-4 border-[#808000] rounded-r-xl px-3.5 py-2.5 text-xs text-[#1A2626]"
+              >
+                <span class="font-bold block text-[#808000]">Conseil d'arrosage</span>
+                <span>Conditions douces : maintenir l'arrosage modéré en matinée.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+      <!-- Séparateur Floral Art Nouveau -->
+      <div class="flex items-center justify-center gap-4" aria-hidden="true">
+        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#CFB53B] to-[#CFB53B]"></span>
+        <svg class="w-9 h-9 text-[#CFB53B]" viewBox="0 0 36 36" fill="none">
+          <path
+            d="M18 4C20.5 11 25 15.5 32 18C25 20.5 20.5 25 18 32C15.5 25 11 20.5 4 18C11 15.5 15.5 11 18 4Z"
+            fill="#FFFDD0"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <circle cx="18" cy="18" r="3" fill="#008080" />
+        </svg>
+        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#CFB53B] to-[#CFB53B]"></span>
+      </div>
+      <!--  INVENTAIRE (RECHERCHE, FILTRES, TRI & CARTES)       -->
+      <section id="catalogue" aria-labelledby="catalogue-title" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#CFB53B]/70 pb-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-[#800020] font-semibold">Collection Botanique</p>
+            <h2
+              id="catalogue-title"
+              class="font-['Cormorant_Garamond',serif] text-2xl md:text-3xl font-bold text-[#008080]"
+            >
+              Inventaire des Plantes
+            </h2>
+            <p class="text-xs md:text-sm text-[#1A2626]/75 mt-0.5">
+              Recherchez par nom commun ou scientifique, filtrez par catégorie et surveillez les stocks critiques (&le;
+              5).
+            </p>
+          </div>
+          <span
+            id="results-count"
+            class="text-xs md:text-sm font-semibold text-[#005F9E] bg-[#FFFDD0] border border-[#CFB53B]/80 px-3 py-1 rounded-full w-fit"
+          >
+            120 références
+          </span>
+        </div>
+        <!-- Barre d'outils : Recherche + Filtre Catégorie + Tri -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Recherche -->
+          <div class="md:col-span-5 relative">
+            <label for="search-input" class="sr-only">Rechercher une plante</label>
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#008080]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </div>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Rechercher (ex. Menthe, Mentha spicata...)"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 pl-10 pr-4 text-sm text-[#1A2626] placeholder-[#1A2626]/45"
+            />
+          </div>
+          <!-- Filtre Catégorie -->
+          <div class="md:col-span-4">
+            <label for="category-filter" class="sr-only">Filtrer par catégorie</label>
+            <select
+              id="category-filter"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626]"
+            >
+              <option value="all">Toutes les catégories</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+          </div>
+          <!-- Tri multi-critères -->
+          <div class="md:col-span-3">
+            <label for="sort-select" class="sr-only">Trier l'inventaire</label>
+            <select
+              id="sort-select"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626]"
+            >
+              <option value="default">Tri : Par défaut</option>
+              <option value="name-asc">Nom (A &rarr; Z)</option>
+              <option value="name-desc">Nom (Z &rarr; A)</option>
+              <option value="price-asc">Prix (croissant)</option>
+              <option value="price-desc">Prix (décroissant)</option>
+              <option value="quantity-asc">Stock (croissant)</option>
+              <option value="quantity-desc">Stock (décroissant)</option>
+            </select>
+          </div>
+        </div>
+        <!-- Zone Empty State / Messages dynamiques (masquée par défaut) -->
+        <div id="plants-feedback" aria-live="polite" class="hidden ornate-frame bg-[#FFFDD0]/60 p-10 text-center">
+          <p class="font-['Cormorant_Garamond',serif] font-bold text-2xl text-[#008080]">Aucune plante trouvée</p>
+          <p class="text-sm text-[#1A2626]/75 mt-1">
+            Essayez de modifier votre recherche ou de réinitialiser les filtres.
+          </p>
+        </div>
+        <!-- Grille Responsive des Plantes -->
+        <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Carte 1 : Stock normal -->
+          <article class="plant-card bg-[#FFFFF0] p-4 flex flex-col justify-between">
+            <div>
+              <div
+                class="relative rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm h-48 w-full overflow-hidden border border-[#CFB53B]/70 bg-[#FFFDD0]"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+                  alt="Menthe Verte"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs"
+                >
+                  Aromatique
+                </span>
+              </div>
+              <div class="mt-3.5">
+                <h3 class="font-['Cormorant_Garamond',serif] font-bold text-xl text-[#008080] leading-snug">
+                  Menthe Verte
+                </h3>
+                <p class="text-xs italic text-[#005F9E]">Mentha spicata</p>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-[#1A2626]/85">
+                <span class="bg-[#FFFDD0] border border-[#CFB53B]/60 px-2.5 py-0.5 rounded-full">Mi-ombre</span>
+                <span class="bg-[#E0B0FF]/25 border border-[#CFB53B]/60 px-2.5 py-0.5 rounded-full">
+                  Arrosage : Fréquent
+                </span>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#CFB53B]/50 flex items-center justify-between">
+                <span class="font-['Cormorant_Garamond',serif] font-bold text-xl text-[#008080]">15,00 DH</span>
+                <span
+                  class="text-xs font-semibold text-[#808000] bg-[#808000]/12 border border-[#808000]/30 px-2.5 py-1 rounded-full"
+                >
+                  Stock : 46
+                </span>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                class="bg-[#FFFDD0] hover:bg-[#E0B0FF]/30 text-[#008080] text-xs font-semibold py-2.5 rounded-xl border border-[#CFB53B] transition-colors cursor-pointer"
+              >
+                Modifier
+              </button>
+              <button
+                type="button"
+                class="bg-[#800020]/10 hover:bg-[#800020] text-[#800020] hover:text-[#FFFFF0] text-xs font-semibold py-2.5 rounded-xl border border-[#800020]/40 transition-colors cursor-pointer"
+              >
+                Supprimer
+              </button>
+            </div>
+          </article>
+          <!-- Carte 2 : Stock critique (quantité <= 5) -->
+          <article class="plant-card bg-[#FFFFF0] p-4 flex flex-col justify-between">
+            <div>
+              <div
+                class="relative rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm h-48 w-full overflow-hidden border border-[#CFB53B]/70 bg-[#FFFDD0]"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
+                  alt="Basilic Pourpre"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs"
+                >
+                  Aromatique
+                </span>
+                <span
+                  class="badge-critical absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs"
+                >
+                  Stock critique
+                </span>
+              </div>
+              <div class="mt-3.5">
+                <h3 class="font-['Cormorant_Garamond',serif] font-bold text-xl text-[#008080] leading-snug">
+                  Basilic Pourpre
+                </h3>
+                <p class="text-xs italic text-[#005F9E]">Ocimum basilicum purpurascens</p>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-[#1A2626]/85">
+                <span class="bg-[#FFFDD0] border border-[#CFB53B]/60 px-2.5 py-0.5 rounded-full">Plein soleil</span>
+                <span class="bg-[#E0B0FF]/25 border border-[#CFB53B]/60 px-2.5 py-0.5 rounded-full">
+                  Arrosage : Fréquent
+                </span>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#CFB53B]/50 flex items-center justify-between">
+                <span class="font-['Cormorant_Garamond',serif] font-bold text-xl text-[#008080]">16,00 DH</span>
+                <span
+                  class="text-xs font-bold text-[#800020] bg-[#800020]/10 border border-[#800020]/40 px-2.5 py-1 rounded-full"
+                >
+                  Stock : 1
+                </span>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                class="bg-[#FFFDD0] hover:bg-[#E0B0FF]/30 text-[#008080] text-xs font-semibold py-2.5 rounded-xl border border-[#CFB53B] transition-colors cursor-pointer"
+              >
+                Modifier
+              </button>
+              <button
+                type="button"
+                class="bg-[#800020]/10 hover:bg-[#800020] text-[#800020] hover:text-[#FFFFF0] text-xs font-semibold py-2.5 rounded-xl border border-[#800020]/40 transition-colors cursor-pointer"
+              >
+                Supprimer
+              </button>
+            </div>
+          </article>
+          <!-- Carte 3 : Plante d'intérieur -->
+          <article class="plant-card bg-[#FFFFF0] p-4 flex flex-col justify-between">
+            <div>
+              <div
+                class="relative rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm h-48 w-full overflow-hidden border border-[#CFB53B]/70 bg-[#FFFDD0]"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80"
+                  alt="Monstera Deliciosa"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs"
+                >
+                  Plante d'intérieur
+                </span>
+              </div>
+              <div class="mt-3.5">
+                <h3 class="font-['Cormorant_Garamond',serif] font-bold text-xl text-[#008080] leading-snug">
+                  Monstera Deliciosa
+                </h3>
+                <p class="text-xs italic text-[#005F9E]">Monstera deliciosa</p>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-[#1A2626]/85">
+                <span class="bg-[#FFFDD0] border border-[#CFB53B]/60 px-2.5 py-0.5 rounded-full">
+                  Lumière indirecte
+                </span>
+                <span class="bg-[#E0B0FF]/25 border border-[#CFB53B]/60 px-2.5 py-0.5 rounded-full">
+                  Arrosage : Modéré
+                </span>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#CFB53B]/50 flex items-center justify-between">
+                <span class="font-['Cormorant_Garamond',serif] font-bold text-xl text-[#008080]">69,50 DH</span>
+                <span
+                  class="text-xs font-semibold text-[#808000] bg-[#808000]/12 border border-[#808000]/30 px-2.5 py-1 rounded-full"
+                >
+                  Stock : 30
+                </span>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                class="bg-[#FFFDD0] hover:bg-[#E0B0FF]/30 text-[#008080] text-xs font-semibold py-2.5 rounded-xl border border-[#CFB53B] transition-colors cursor-pointer"
+              >
+                Modifier
+              </button>
+              <button
+                type="button"
+                class="bg-[#800020]/10 hover:bg-[#800020] text-[#800020] hover:text-[#FFFFF0] text-xs font-semibold py-2.5 rounded-xl border border-[#800020]/40 transition-colors cursor-pointer"
+              >
+                Supprimer
+              </button>
+            </div>
+          </article>
+          <!-- Carte 4 : Arbre fruitier -->
+          <article class="plant-card bg-[#FFFFF0] p-4 flex flex-col justify-between">
+            <div>
+              <div
+                class="relative rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm h-48 w-full overflow-hidden border border-[#CFB53B]/70 bg-[#FFFDD0]"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80"
+                  alt="Olivier Picholine Marocaine"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs"
+                >
+                  Arbre fruitier
+                </span>
+              </div>
+              <div class="mt-3.5">
+                <h3 class="font-['Cormorant_Garamond',serif] font-bold text-xl text-[#008080] leading-snug">
+                  Olivier Picholine Marocaine
+                </h3>
+                <p class="text-xs italic text-[#005F9E]">Olea europaea</p>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-[#1A2626]/85">
+                <span class="bg-[#FFFDD0] border border-[#CFB53B]/60 px-2.5 py-0.5 rounded-full">Plein soleil</span>
+                <span class="bg-[#E0B0FF]/25 border border-[#CFB53B]/60 px-2.5 py-0.5 rounded-full">
+                  Arrosage : Faible
+                </span>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#CFB53B]/50 flex items-center justify-between">
+                <span class="font-['Cormorant_Garamond',serif] font-bold text-xl text-[#008080]">390,00 DH</span>
+                <span
+                  class="text-xs font-semibold text-[#808000] bg-[#808000]/12 border border-[#808000]/30 px-2.5 py-1 rounded-full"
+                >
+                  Stock : 44
+                </span>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                class="bg-[#FFFDD0] hover:bg-[#E0B0FF]/30 text-[#008080] text-xs font-semibold py-2.5 rounded-xl border border-[#CFB53B] transition-colors cursor-pointer"
+              >
+                Modifier
+              </button>
+              <button
+                type="button"
+                class="bg-[#800020]/10 hover:bg-[#800020] text-[#800020] hover:text-[#FFFFF0] text-xs font-semibold py-2.5 rounded-xl border border-[#800020]/40 transition-colors cursor-pointer"
+              >
+                Supprimer
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- SECTION C : FORMULAIRE CRUD ACCESSIBLE (AJOUT / MODIFICATION)   -->
+      <section
+        id="formulaire-plante"
+        aria-labelledby="form-title"
+        class="ornate-frame stained-glass-bg bg-gradient-to-br from-[#FFFFF0] via-[#FFFDD0]/70 to-[#E0B0FF]/15 p-6 md:p-8"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#CFB53B]/70 pb-4 mb-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-[#800020] font-semibold">Registre de l'Herbier</p>
+            <h2
+              id="form-title"
+              class="font-['Cormorant_Garamond',serif] text-2xl md:text-3xl font-bold text-[#008080] mt-0.5"
+            >
+              Ajouter ou modifier une plante
+            </h2>
+            <p class="text-xs sm:text-sm text-[#1A2626]/75 mt-1">
+              Tous les champs marqués d'un astérisque (*) sont obligatoires et validés avant enregistrement.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="cancel-edit-btn"
+            class="hidden text-xs font-semibold text-[#800020] bg-[#FFFFF0] border border-[#CFB53B] px-3.5 py-2 rounded-xl hover:bg-[#FFFDD0] cursor-pointer"
+          >
+            Annuler la modification
+          </button>
+        </div>
+        <form id="plant-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" novalidate>
+          <input type="hidden" id="plant-id" name="id" />
+          <!-- Nom commun -->
+          <div class="space-y-1.5">
+            <label for="plant-name" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
+              Nom commun <span class="text-[#800020]" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="plant-name"
+              name="name"
+              required
+              placeholder="Ex. Menthe Verte"
+              aria-invalid="false"
+              aria-describedby="error-name"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626] placeholder-[#1A2626]/40"
+            />
+            <p id="error-name" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
+          </div>
+          <!-- Nom scientifique -->
+          <div class="space-y-1.5">
+            <label for="plant-scientific" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
+              Nom scientifique
+            </label>
+            <input
+              type="text"
+              id="plant-scientific"
+              name="scientificName"
+              placeholder="Ex. Mentha spicata"
+              aria-invalid="false"
+              aria-describedby="error-scientific"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm italic text-[#005F9E] placeholder-[#1A2626]/40"
+            />
+            <p id="error-scientific" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
+          </div>
+          <!-- Catégorie -->
+          <div class="space-y-1.5">
+            <label for="plant-category" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
+              Catégorie <span class="text-[#800020]" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="plant-category"
+              name="category"
+              required
+              aria-invalid="false"
+              aria-describedby="error-category"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626]"
+            >
+              <option value="">Choisir une catégorie</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            <p id="error-category" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
+          </div>
+          <!-- Exposition -->
+          <div class="space-y-1.5">
+            <label for="plant-exposition" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
+              Exposition <span class="text-[#800020]" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="plant-exposition"
+              name="exposition"
+              required
+              aria-invalid="false"
+              aria-describedby="error-exposition"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626]"
+            >
+              <option value="">Choisir l'exposition</option>
+              <option value="Plein soleil">Plein soleil</option>
+              <option value="Mi-ombre">Mi-ombre</option>
+              <option value="Lumière indirecte">Lumière indirecte</option>
+              <option value="Ombre">Ombre</option>
+            </select>
+            <p id="error-exposition" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
+          </div>
+          <!-- Quantité -->
+          <div class="space-y-1.5">
+            <label for="plant-quantity" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
+              Quantité en stock <span class="text-[#800020]" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="number"
+              id="plant-quantity"
+              name="quantity"
+              min="0"
+              step="1"
+              required
+              placeholder="Ex. 10"
+              aria-invalid="false"
+              aria-describedby="error-quantity"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626] placeholder-[#1A2626]/40"
+            />
+            <p id="error-quantity" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
+          </div>
+          <!-- Prix unitaire -->
+          <div class="space-y-1.5">
+            <label for="plant-price" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
+              Prix unitaire (DH) <span class="text-[#800020]" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="number"
+              id="plant-price"
+              name="price"
+              min="0.01"
+              step="0.5"
+              required
+              placeholder="Ex. 25.00"
+              aria-invalid="false"
+              aria-describedby="error-price"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626] placeholder-[#1A2626]/40"
+            />
+            <p id="error-price" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
+          </div>
+          <!-- URL Image (Optionnelle) -->
+          <div class="md:col-span-2 lg:col-span-3 space-y-1.5">
+            <label for="plant-image" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
+              URL de l'image (optionnel)
+            </label>
+            <input
+              type="url"
+              id="plant-image"
+              name="image"
+              placeholder="https://images.unsplash.com/..."
+              aria-invalid="false"
+              aria-describedby="error-image"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626] placeholder-[#1A2626]/40"
+            />
+            <p id="error-image" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
+          </div>
+          <!-- Bouton Submit -->
+          <div class="md:col-span-2 lg:col-span-3 pt-2 flex justify-end">
+            <button
+              type="submit"
+              id="submit-plant-btn"
+              class="nouveau-btn-primary w-full sm:w-auto font-semibold px-8 py-3 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm cursor-pointer"
+            >
+              Enregistrer la plante
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer class="border-t-2 border-[#CFB53B] bg-[#008080] text-[#FFFFF0] mt-12 pt-8 pb-6 text-xs">
+      <div
+        class="max-w-[1280px] mx-auto px-4 md:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rotate-45 bg-[#CFB53B] border border-[#FFFFF0] inline-block"></span>
+          <span class="font-['Cormorant_Garamond',serif] font-bold text-lg text-[#FFFFF0] tracking-wide">
+            FloraDesk
+          </span>
+          <span class="text-[#FFFDD0]/85">&mdash; Pépinière &amp; Météo Agricole</span>
+        </div>
+        <p class="text-[#FFFDD0]/85 text-center">Copyright &copy; 2026 &bull; FloraDesk .</p>
+      </div>
+    </footer>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

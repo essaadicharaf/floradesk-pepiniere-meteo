@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  /* Primary Palette */
+  --color-teal: #008080;
+  --color-teal-deep: #006666;
+  --color-gold: #cfb53b;
+  --color-mauve: #e0b0ff;
+  --color-ivory: #fffff0;
+  /* Secondary Palette */
+  --color-olive: #808000;
+  --color-burgundy: #800020;
+  --color-peacock: #005f9e;
+  --color-cream: #fffdd0;
+  /* Ink */
+  --color-ink: #1a2626;
+}
+/* Fond Ivory avec halo Mauve & Or subtil */
+.nouveau-canvas {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(224, 176, 255, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(207, 181, 59, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(255, 253, 208, 0.45) 0%, rgba(255, 255, 240, 0.9) 100%);
+}
+/* Motif Vitrail (Stained Glass Pattern) délicat */
+.stained-glass-bg {
+  background-image:
+    linear-gradient(135deg, rgba(0, 128, 128, 0.045) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(207, 181, 59, 0.065) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(224, 176, 255, 0.07) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(0, 95, 158, 0.03) 25%, transparent 25%);
+  background-size: 40px 40px;
+}
+/* Cadres Ornés Double-Filet Doré (Ornate Borders) */
+.ornate-frame {
+  border: 2px solid var(--color-gold);
+  border-radius: 1.25rem 0.5rem 1.25rem 0.5rem;
+  box-shadow:
+    inset 0 0 0 3px var(--color-ivory),
+    inset 0 0 0 4px rgba(207, 181, 59, 0.45),
+    0 6px 18px rgba(0, 128, 128, 0.09);
+}
+/* Bouton Principal Art Nouveau */
+.nouveau-btn-primary {
+  background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-teal-deep) 100%);
+  color: var(--color-ivory);
+  border: 1.5px solid var(--color-gold);
+  box-shadow: 0 3px 10px rgba(0, 128, 128, 0.2);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+.nouveau-btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 7px 18px rgba(0, 128, 128, 0.28);
+  filter: brightness(1.05);
+}
+.nouveau-btn-primary:active {
+  transform: translateY(0.5px);
+}
+/* Champs de saisie */
+.nouveau-input {
+  border: 1.5px solid rgba(207, 181, 59, 0.85);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.nouveau-input:focus {
+  outline: none;
+  border-color: var(--color-teal);
+  box-shadow:
+    0 0 0 2px var(--color-ivory),
+    0 0 0 4px var(--color-teal);
+}
+/* Animation Florale Délicate sur les Cartes */
+@keyframes floralBloom {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.plant-card {
+  border: 2px solid var(--color-gold);
+  border-radius: 1.25rem 0.5rem 1.25rem 0.5rem;
+  box-shadow:
+    inset 0 0 0 2px var(--color-ivory),
+    inset 0 0 0 3px rgba(207, 181, 59, 0.35),
+    0 5px 16px rgba(0, 128, 128, 0.1);
+  animation: floralBloom 0.45s ease-out both;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+.plant-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 0 0 2px var(--color-ivory),
+    inset 0 0 0 3px rgba(224, 176, 255, 0.65),
+    0 14px 28px rgba(0, 128, 128, 0.18);
+}
+/* Badge Stock Critique (Burgundy + Old Gold) */
+.badge-critical {
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-gold);
+}
+/* Accessibilité Clavier (Tab Focus) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+label[for="menu-toggle"]:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}

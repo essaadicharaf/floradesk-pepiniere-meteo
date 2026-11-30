@@ -1,1 +1,1 @@
-"# FloraDesk — Gestion de Pépinière & Météo Agricole"
+"FloraDesk — Gestion de Pépinière & Météo Agricole"
