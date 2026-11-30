@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="fr" class="scroll-smooth">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
       content="FloraDesk — Gestion de pépinière, suivi d'inventaire et météo agricole en temps réel."
-    />
+   >
     <title>FloraDesk — Gestion de Pépinière &amp; Météo Agricole</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="dist/output.css" />
-    <link rel="stylesheet" href="css/style.css" />
+   >
+    <link rel="stylesheet" href="dist/output.css">
+    <link rel="stylesheet" href="css/style.css">
   </head>
   <body
     class="nouveau-canvas bg-[#FFFFF0] text-[#1A2626] font-['Plus_Jakarta_Sans',sans-serif] min-h-screen flex flex-col justify-between antialiased overflow-x-clip selection:bg-[#008080] selection:text-[#FFFFF0]"
@@ -75,36 +75,25 @@
             + Ajouter une plante
           </a>
         </nav>
-        <!-- Bouton Burger / Fermer + Menu Mobile en pur CSS -->
-        <div class="md:hidden">
-          <input type="checkbox" id="menu-toggle" class="peer hidden" />
-          <label
-            for="menu-toggle"
+        <!-- Navigation mobile -->
+        <details class="md:hidden">
+          <summary
             class="inline-flex items-center justify-center p-1.5 text-[#FFFFF0] border border-[#CFB53B]/70 rounded-lg cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#CFB53B]"
           >
-            <span class="sr-only">Ouvrir ou fermer le menu</span>
+            <span class="sr-only">Menu de navigation</span>
             <svg
-              class="w-6 h-6 block peer-checked:hidden"
+              class="w-6 h-6"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
               aria-hidden="true"
             >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            <svg
-              class="w-6 h-6 hidden peer-checked:block"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </label>
+          </summary>
           <nav
             aria-label="Navigation mobile"
-            class="hidden peer-checked:block fixed inset-x-0 top-16 bg-[#006666] border-t border-[#CFB53B]/60 px-4 py-3 space-y-1.5 shadow-md"
+            class="fixed inset-x-0 top-16 bg-[#006666] border-t border-[#CFB53B]/60 px-4 py-3 space-y-1.5 shadow-md"
           >
             <a
               href="#dashboard"
@@ -125,7 +114,7 @@
               + Ajouter une plante
             </a>
           </nav>
-        </div>
+        </details>
       </div>
     </header>
     <!-- CONTENU PRINCIPAL -->
@@ -282,7 +271,7 @@
                     aria-describedby="weather-error"
                     aria-invalid="false"
                     class="nouveau-input flex-1 bg-[#FFFFF0] rounded-xl px-3.5 py-2.5 text-sm text-[#1A2626]"
-                  />
+                 >
                   <button
                     type="submit"
                     class="nouveau-btn-primary text-sm font-semibold px-5 py-2.5 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm cursor-pointer"
@@ -405,7 +394,7 @@
               id="search-input"
               placeholder="Rechercher (ex. Menthe, Mentha spicata...)"
               class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 pl-10 pr-4 text-sm text-[#1A2626] placeholder-[#1A2626]/45"
-            />
+           >
           </div>
           <div class="md:col-span-4">
             <label for="category-filter" class="sr-only">Filtrer par catégorie</label>
@@ -456,7 +445,7 @@
                   src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
                   alt="Menthe Verte"
                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
+               >
                 <span
                   class="absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs"
                 >
@@ -511,7 +500,7 @@
                   src="https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
                   alt="Basilic Pourpre"
                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
+               >
                 <span
                   class="absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs"
                 >
@@ -571,7 +560,7 @@
                   src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80"
                   alt="Monstera Deliciosa"
                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
+               >
                 <span
                   class="absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs"
                 >
@@ -628,7 +617,7 @@
                   src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80"
                   alt="Olivier Picholine Marocaine"
                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
+               >
                 <span
                   class="absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs"
                 >
@@ -703,7 +692,7 @@
           </button>
         </div>
         <form id="plant-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" novalidate>
-          <input type="hidden" id="plant-id" name="id" />
+          <input type="hidden" id="plant-id" name="id">
           <!-- Nom commun -->
           <div class="space-y-1.5">
             <label for="plant-name" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
@@ -718,7 +707,7 @@
               aria-invalid="false"
               aria-describedby="error-name"
               class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626] placeholder-[#1A2626]/40"
-            />
+           >
             <p id="error-name" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
           </div>
           <!-- Nom scientifique -->
@@ -734,7 +723,7 @@
               aria-invalid="false"
               aria-describedby="error-scientific"
               class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm italic text-[#005F9E] placeholder-[#1A2626]/40"
-            />
+           >
             <p id="error-scientific" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
           </div>
           <!-- Catégorie -->
@@ -796,7 +785,7 @@
               aria-invalid="false"
               aria-describedby="error-quantity"
               class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626] placeholder-[#1A2626]/40"
-            />
+           >
             <p id="error-quantity" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
           </div>
           <!-- Prix unitaire -->
@@ -815,7 +804,7 @@
               aria-invalid="false"
               aria-describedby="error-price"
               class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626] placeholder-[#1A2626]/40"
-            />
+           >
             <p id="error-price" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
           </div>
           <!-- URL Image (Optionnelle) -->
@@ -831,7 +820,7 @@
               aria-invalid="false"
               aria-describedby="error-image"
               class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626] placeholder-[#1A2626]/40"
-            />
+           >
             <p id="error-image" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
           </div>
           <!-- Bouton Submit -->
