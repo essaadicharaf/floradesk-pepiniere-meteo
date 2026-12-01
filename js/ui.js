@@ -22,7 +22,7 @@ function renderPlantCard(plant) {
   image.loading = "lazy";
   const category = createElement(
     "span",
-    "absolute top-3 left-3 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs",
+    "absolute top-2 left-2 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs",
     plant.category,
   );
   imageBox.append(image, category);
@@ -59,6 +59,14 @@ function renderPlantCard(plant) {
   );
   stock.append(price, quantity);
   content.append(imageBox, titles, details, stock);
+  if (plant.quantity <= 5) {
+    const badge = createElement(
+      "span",
+      "absolute top-2 right-2 bg-[#800020] text-white border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs",
+      "Stock critique",
+    );
+    imageBox.append(badge);
+  }
   const actions = createElement("div", "mt-4 grid grid-cols-2 gap-2");
   const editButton = createElement(
     "button",
@@ -83,7 +91,15 @@ function renderPlantCard(plant) {
 export function renderPlants(plants) {
   const grid = document.getElementById("plants-grid");
   const cards = plants.map(renderPlantCard);
+
   grid.replaceChildren(...cards);
+  const feedback = document.getElementById("plants-feedback");
+  if (plants.length === 0) {
+    feedback.textContent = "Aucune plante dans l’inventaire";
+    feedback.classList.remove("hidden");
+  } else {
+    feedback.classList.add("hidden");
+  }
 }
 export function renderKpis(referencesInStock, totalQuantity, totalValue) {
   const references = document.getElementById("kpi-references");
