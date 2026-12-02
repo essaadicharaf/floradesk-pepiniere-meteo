@@ -16,6 +16,124 @@
     />
     <link rel="stylesheet" href="dist/output.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .dashboard-overview {
+        display: grid;
+        gap: clamp(1.5rem, 4vw, 3.25rem);
+        align-items: center;
+        padding: clamp(1.25rem, 4.5vw, 3.5rem);
+        border: 1px solid #a39554;
+        border-radius: 1.5rem 0.5rem 1.5rem 0.5rem;
+        background:
+          radial-gradient(ellipse at 100% 0%, #00696a 0%, transparent 66%), linear-gradient(140deg, #123d3f, #0b2e30);
+        color: #fffff0;
+      }
+
+      .dashboard-intro h1 {
+        margin: 0;
+        font:
+          700 clamp(2.65rem, 6vw, 4.6rem) / 0.98 "Cormorant Garamond",
+          Georgia,
+          serif;
+      }
+
+      .dashboard-intro p {
+        max-width: 28rem;
+        margin-block: 0.9rem 1.5rem;
+        color: #d5e7df;
+        line-height: 1.6;
+      }
+
+      .dashboard-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .dashboard-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid transparent;
+        border-radius: 0.65rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .dashboard-links .dashboard-link-primary {
+        background: #fff4cb;
+        color: #153d3d;
+      }
+
+      .dashboard-links .dashboard-link-primary:hover {
+        background: #fffff0;
+      }
+
+      .dashboard-links .dashboard-link-secondary {
+        border-color: #99c1b7;
+        color: #fffff0;
+      }
+
+      .dashboard-links .dashboard-link-secondary:hover {
+        background: #ffffff1c;
+      }
+
+      .dashboard-links a:focus-visible {
+        outline: 2px solid #fff4cb;
+        outline-offset: 3px;
+      }
+
+      .dashboard-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin: 0;
+      }
+
+      .dashboard-metrics > div {
+        min-width: 0;
+        padding: 0.9rem 1rem;
+        border: 1px solid #ffffff26;
+        border-radius: 0.75rem;
+        background: #ffffff12;
+      }
+
+      .dashboard-metrics > div:last-child {
+        grid-column: 1 / -1;
+        border-color: #dbc579;
+        background: #fff4cb;
+        color: #153d3d;
+      }
+
+      .dashboard-metrics dt {
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .dashboard-metrics dd {
+        margin: 0.3rem 0 0;
+        font:
+          700 clamp(1.75rem, 4vw, 2.8rem) / 1.1 "Cormorant Garamond",
+          Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+
+      #weather-title {
+        scroll-margin-top: 6rem;
+      }
+
+      @media (min-width: 56rem) {
+        .dashboard-overview {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        }
+      }
+    </style>
   </head>
   <body
     class="nouveau-canvas bg-[#FFFFF0] text-[#1A2626] font-['Plus_Jakarta_Sans',sans-serif] min-h-screen flex flex-col justify-between antialiased overflow-x-clip selection:bg-[#008080] selection:text-[#FFFFF0]"
@@ -123,121 +241,30 @@
       </nav>
       <!-- TABLEAU DE BORD KPIs + MÉTÉO AGRICOLE -->
       <section id="dashboard" aria-labelledby="dashboard-title" class="space-y-6">
-        <div
-          class="ornate-frame stained-glass-bg bg-linear-to-r from-[#FFFFF0] via-[#FFFDD0] to-[#E0B0FF]/20 p-6 md:p-7 relative overflow-hidden"
-        >
-          <svg
-            class="absolute -right-6 -bottom-8 w-52 h-52 text-[#CFB53B]/30 pointer-events-none"
-            viewBox="0 0 200 200"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M15 185 C 45 95, 115 145, 148 42 C 162 -2, 195 28, 174 74 C 154 118, 92 108, 112 175"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-            />
-            <path
-              d="M48 192 C 74 132, 142 154, 174 86"
-              stroke="#008080"
-              stroke-opacity="0.3"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-            <circle cx="148" cy="42" r="5" fill="#E0B0FF" stroke="#CFB53B" stroke-width="1.5" />
-          </svg>
-          <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.2em] text-[#800020] font-semibold">Conservatoire Botanique</p>
-              <h1
-                id="dashboard-title"
-                class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#008080] mt-1 leading-tight"
-              >
-                Tableau de Bord FloraDesk
-              </h1>
-              <p class="text-xs md:text-sm text-[#1A2626]/80 mt-1.5 max-w-2xl">
-                Suivi quotidien des stocks végétaux, valeur de l'herbier et conditions climatiques locales.
-              </p>
-            </div>
-            <span
-              class="text-xs font-semibold text-[#005F9E] bg-[#FFFFF0] border border-[#CFB53B] px-3.5 py-1.5 rounded-full w-fit shadow-2xs"
-            >
-              <!-- Source : plants.json -->
-            </span>
+        <div class="dashboard-overview">
+          <div class="dashboard-intro">
+            <h1 id="dashboard-title">Tableau de bord</h1>
+            <p>Consultez le stock de la pépinière et la météo locale.</p>
+            <nav class="dashboard-links" aria-label="Raccourcis du tableau de bord">
+              <a class="dashboard-link-primary" href="#catalogue">Voir l’inventaire</a>
+              <a class="dashboard-link-secondary" href="#weather-title">Consulter la météo</a>
+            </nav>
           </div>
-        </div>
-        <!-- Grille KPIs (3 indicateurs clés) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6" aria-live="polite">
-          <div class="ornate-frame bg-[#FFFFF0] p-5 flex items-center justify-between">
+
+          <dl class="dashboard-metrics" aria-live="polite">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#005F9E]">Références</p>
-              <p
-                id="kpi-references"
-                class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#008080] mt-1"
-              >
-                120
-              </p>
+              <dt>Références</dt>
+              <dd id="kpi-references">—</dd>
             </div>
-            <div
-              class="w-12 h-12 rounded-full bg-[#E0B0FF]/25 border border-[#CFB53B] text-[#008080] flex items-center justify-center shrink-0"
-            >
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-                />
-              </svg>
-            </div>
-          </div>
-          <div class="ornate-frame bg-[#FFFFF0] p-5 flex items-center justify-between">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#808000]">Unités totales</p>
-              <p
-                id="kpi-quantity"
-                class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#808000] mt-1"
-              >
-                120
-              </p>
+              <dt>Unités en stock</dt>
+              <dd id="kpi-quantity">—</dd>
             </div>
-            <div
-              class="w-12 h-12 rounded-full bg-[#808000]/12 border border-[#CFB53B] text-[#808000] flex items-center justify-center shrink-0"
-            >
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-                />
-              </svg>
-            </div>
-          </div>
-          <div class="ornate-frame bg-linear-to-br from-[#FFFFF0] to-[#FFFDD0] p-5 flex items-center justify-between">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#800020]">Valeur de l'inventaire</p>
-              <p
-                id="kpi-value"
-                class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#008080] mt-1"
-              >
-                100.00 DH
-              </p>
+              <dt>Valeur de l’inventaire</dt>
+              <dd id="kpi-value">—</dd>
             </div>
-            <div
-              class="w-12 h-12 rounded-full bg-[#CFB53B]/20 border border-[#CFB53B] text-[#800020] flex items-center justify-center shrink-0"
-            >
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            </div>
-          </div>
+          </dl>
         </div>
         <!-- Widget Météo de la Ferme (Open-Meteo) -->
         <article aria-labelledby="weather-title" class="ornate-frame bg-[#FFFDD0]/65 p-5 md:p-6">

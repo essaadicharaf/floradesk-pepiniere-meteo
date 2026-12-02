@@ -93,6 +93,8 @@ export function renderPlants(plants) {
   const cards = plants.map(renderPlantCard);
 
   grid.replaceChildren(...cards);
+  document.getElementById("results-count").textContent =
+    `${plants.length} ${plants.length === 1 ? "référence" : "références"}`;
   const feedback = document.getElementById("plants-feedback");
   if (plants.length === 0) {
     feedback.textContent = "Aucune plante dans l’inventaire";
