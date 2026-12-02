@@ -29,3 +29,10 @@ export async function updatePlant(id, changes) {
   }
   return response.json();
 }
+export async function deletePlant(id) {
+  const response = await fetch(`http://localhost:3000/plants/${id}`, { method: "DELETE" });
+  if (!response.ok) {
+    throw new Error(`Impossible de supprimer la plante ${response.status}`);
+  }
+ 
+}

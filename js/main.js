@@ -1,4 +1,4 @@
-import { createPlant, fetchPlants, updatePlant } from "./api.js";
+import { createPlant, deletePlant, fetchPlants, updatePlant } from "./api.js";
 import { afficherErreurChamp, renderKpis, renderPlants } from "./ui.js";
 import { validerPlante } from "./validation.js";
 let plants = [];
@@ -117,7 +117,8 @@ cancelEditBtn.addEventListener("click", () => {
 });
 // edit + delete plant
 const plantsGrid = document.getElementById("plants-grid");
-plantsGrid.addEventListener("click", (e) => {
+const deleteFeedback = document.getElementById("plant-delete-feedback");
+plantsGrid.addEventListener("click", async (e) => {
   const button = e.target.closest("[data-action]");
   if (button === null) return;
   const card = button.closest("[data-id]");
@@ -142,7 +143,29 @@ plantsGrid.addEventListener("click", (e) => {
     formulairePlante.scrollIntoView({ behavior: "smooth", block: "start" });
     plantName.focus({ preventScroll: true });
   }
-  // console.log(id); //id
-  // console.log(selectedPlant); //id
-  // console.log(button.dataset.action); //edit or delete
+  //delete
+  if (button.dataset.action === "delete") {
+    if (!isLocal) return;
+    const confirmed = window.confirm(`Supprimer « ${selectedPlant.name} » ?`);
+
+    if (!confirmed) return;
+
+    try {
+      await deletePlant(id);
+      plants = plants.filter((plant) => String(plant.id) !== id);
+      const kpis = calculerKpis(plants);
+      renderPlants(plants);
+      renderKpis(kpis.totalReferences, kpis.totalQuantity, kpis.totalValue);
+      deleteFeedback.textContent = "Plante supprimée.";
+      deleteFeedback.classList.remove("hidden", "bg-red-50", "border-red-300", "text-red-800");
+      deleteFeedback.classList.add("bg-green-50", "border-green-300", "text-green-800");
+      deleteFeedback.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (error) {
+      console.error(error);
+      deleteFeedback.textContent = error.message;
+      deleteFeedback.classList.remove("hidden", "bg-green-50", "border-green-300", "text-green-800");
+      deleteFeedback.classList.add("bg-red-50", "border-red-300", "text-red-800");
+      deleteFeedback.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
 });
