@@ -18,3 +18,14 @@ export async function createPlant(newPlant) {
   }
   return response.json();
 }
+export async function updatePlant(id, changes) {
+  const response = await fetch(`http://localhost:3000/plants/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(changes),
+  });
+  if (!response.ok) {
+    throw new Error(`Impossible de modifier la plante ${response.status}`);
+  }
+  return response.json();
+}

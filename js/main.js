@@ -1,4 +1,4 @@
-import { createPlant, fetchPlants } from "./api.js";
+import { createPlant, fetchPlants, updatePlant } from "./api.js";
 import { afficherErreurChamp, renderKpis, renderPlants } from "./ui.js";
 import { validerPlante } from "./validation.js";
 let plants = [];
@@ -29,6 +29,7 @@ async function initInventory() {
 initInventory();
 // create new plants
 const plantForm = document.getElementById("plant-form");
+const plantId = document.getElementById("plant-id");
 const plantName = document.getElementById("plant-name");
 const plantScientific = document.getElementById("plant-scientific");
 const plantCategory = document.getElementById("plant-category");
@@ -37,6 +38,7 @@ const plantWatering = document.getElementById("plant-watering");
 const plantQuantity = document.getElementById("plant-quantity");
 const plantPrice = document.getElementById("plant-price");
 const plantImage = document.getElementById("plant-image");
+const submitPlantBtn = document.getElementById("submit-plant-btn");
 plantForm.addEventListener("submit", async (event) => {
   const plantSaveFeedback = document.getElementById("plant-save-feedback");
   event.preventDefault();
@@ -64,26 +66,70 @@ plantForm.addEventListener("submit", async (event) => {
   if (Object.keys(erreurs).length > 0) {
     return;
   }
-  newPlant.id = crypto.randomUUID();
+  //edit
+  const editId = plantId.value;
   newPlant.quantity = Number(newPlant.quantity);
   newPlant.price = newPlant.price.replace(",", ".");
   newPlant.price = Number(newPlant.price);
   // console.log(newPlant);
   try {
-    const savedPlant = await createPlant(newPlant);
-    plants = [...plants, savedPlant];
+    //edit
+    if (editId !== "") {
+      const savedPlant = await updatePlant(editId, newPlant);
+      plants = plants.map((plant) => {
+        if (String(plant.id) === editId) {
+          return { ...plant, ...savedPlant };
+        }
+        return plant;
+      });
+      // create
+    } else {
+      newPlant.id = crypto.randomUUID();
+      const savedPlant = await createPlant(newPlant);
+      plants = [...plants, savedPlant];
+    }
     const kpis = calculerKpis(plants);
     renderPlants(plants);
     renderKpis(kpis.totalReferences, kpis.totalQuantity, kpis.totalValue);
     plantForm.reset();
-    plantSaveFeedback.textContent = "Plante ajoutée.";
+    plantId.value = "";
+    submitPlantBtn.textContent = "Enregistrer la plante";
+    plantSaveFeedback.textContent = editId !== "" ? "Plante modifiée." : "Plante ajoutée.";
     plantSaveFeedback.classList.remove("hidden", "bg-red-50", "border-red-300", "text-red-800");
     plantSaveFeedback.classList.add("bg-green-50", "border-green-300", "text-green-800");
   } catch (error) {
     console.error(error);
-
     plantSaveFeedback.textContent = "Impossible d’enregistrer la plante";
     plantSaveFeedback.classList.add("bg-red-50", "border-red-300", "text-red-800");
     plantSaveFeedback.classList.remove("hidden", "bg-green-50", "border-green-300", "text-green-800");
   }
+});
+// edit + delete plant
+const plantsGrid = document.getElementById("plants-grid");
+plantsGrid.addEventListener("click", (e) => {
+  const button = e.target.closest("[data-action]");
+  if (button === null) return;
+  const card = button.closest("[data-id]");
+  if (card === null) return;
+  const id = card.dataset.id;
+  const selectedPlant = plants.find((plant) => String(plant.id) === id);
+  if (!selectedPlant) return;
+  if (button.dataset.action === "edit") {
+    plantId.value = selectedPlant.id;
+    plantName.value = selectedPlant.name;
+    plantScientific.value = selectedPlant.scientificName ?? "";
+    plantCategory.value = selectedPlant.category;
+    plantExposition.value = selectedPlant.exposition;
+    plantWatering.value = selectedPlant.watering || "";
+    plantQuantity.value = selectedPlant.quantity;
+    plantPrice.value = selectedPlant.price;
+    plantImage.value = selectedPlant.image || "";
+    submitPlantBtn.textContent = "Enregistrer la modification";
+    const formulairePlante = document.getElementById("formulaire-plante");
+    formulairePlante.scrollIntoView({ behavior: "smooth", block: "start" });
+    plantName.focus({ preventScroll: true });
+  }
+  // console.log(id); //id
+  // console.log(selectedPlant); //id
+  // console.log(button.dataset.action); //edit or delete
 });
