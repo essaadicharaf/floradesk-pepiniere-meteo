@@ -39,6 +39,9 @@ const plantQuantity = document.getElementById("plant-quantity");
 const plantPrice = document.getElementById("plant-price");
 const plantImage = document.getElementById("plant-image");
 const submitPlantBtn = document.getElementById("submit-plant-btn");
+const cancelEditBtn = document.getElementById("cancel-edit-btn");
+//
+
 plantForm.addEventListener("submit", async (event) => {
   const plantSaveFeedback = document.getElementById("plant-save-feedback");
   event.preventDefault();
@@ -97,12 +100,20 @@ plantForm.addEventListener("submit", async (event) => {
     plantSaveFeedback.textContent = editId !== "" ? "Plante modifiée." : "Plante ajoutée.";
     plantSaveFeedback.classList.remove("hidden", "bg-red-50", "border-red-300", "text-red-800");
     plantSaveFeedback.classList.add("bg-green-50", "border-green-300", "text-green-800");
+    cancelEditBtn.classList.add("hidden");
   } catch (error) {
     console.error(error);
     plantSaveFeedback.textContent = "Impossible d’enregistrer la plante";
     plantSaveFeedback.classList.add("bg-red-50", "border-red-300", "text-red-800");
     plantSaveFeedback.classList.remove("hidden", "bg-green-50", "border-green-300", "text-green-800");
   }
+});
+// cancel editing
+cancelEditBtn.addEventListener("click", () => {
+  plantId.value = "";
+  submitPlantBtn.textContent = "Enregistrer la plante";
+  cancelEditBtn.classList.add("hidden");
+  plantForm.reset();
 });
 // edit + delete plant
 const plantsGrid = document.getElementById("plants-grid");
@@ -125,6 +136,8 @@ plantsGrid.addEventListener("click", (e) => {
     plantPrice.value = selectedPlant.price;
     plantImage.value = selectedPlant.image || "";
     submitPlantBtn.textContent = "Enregistrer la modification";
+    cancelEditBtn.classList.remove("hidden");
+
     const formulairePlante = document.getElementById("formulaire-plante");
     formulairePlante.scrollIntoView({ behavior: "smooth", block: "start" });
     plantName.focus({ preventScroll: true });
