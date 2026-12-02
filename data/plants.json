@@ -1319,40 +1319,6 @@
       "quantity": 5,
       "price": 109.5,
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "name": "Hoyt Dillon",
-      "scientificName": "Astra Lawson",
-      "category": "Plante ornementale",
-      "exposition": "Ombre",
-      "watering": "Faible",
-      "quantity": 793,
-      "price": 715,
-      "image": "",
-      "id": "P_Ja1dDM9jQ"
-    },
-    {
-      "name": "Jena Ortiz",
-      "scientificName": "Wallace Shaffer",
-      "category": "Aromatique",
-      "exposition": "Ombre",
-      "watering": "Faible",
-      "quantity": 307,
-      "price": 961,
-      "image": "",
-      "id": "b5DPwIbbo6I"
-    },
-    {
-      "name": "Macaulay Burris",
-      "scientificName": "Janna Oneil",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": 167,
-      "price": 823,
-      "image": "",
-      "id": "p-p2_RiIOik"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

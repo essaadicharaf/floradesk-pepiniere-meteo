@@ -22,10 +22,10 @@ function renderPlantCard(plant) {
   image.loading = "lazy";
   const category = createElement(
     "span",
-    "absolute top-2 left-2 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs",
+    "inline-block mb-1 bg-[#008080] text-[#FFFFF0] border border-[#CFB53B] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs",
     plant.category,
   );
-  imageBox.append(image, category);
+  imageBox.append(image);
   const titles = createElement("div", "mt-3.5");
   const name = createElement(
     "h3",
@@ -33,7 +33,7 @@ function renderPlantCard(plant) {
     plant.name,
   );
   const scientificName = createElement("p", "text-xs italic text-[#005F9E]", plant.scientificName);
-  titles.append(name, scientificName);
+  titles.append(category, name, scientificName);
   const details = createElement("div", "mt-3 flex flex-wrap gap-1.5 text-[11px] text-[#1A2626]/85");
   const exposition = createElement(
     "span",
