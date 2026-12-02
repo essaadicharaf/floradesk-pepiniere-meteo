@@ -96,7 +96,7 @@
       "exposition": "Mi-ombre",
       "watering": "Modéré",
       "quantity": 33,
-      "price": 13,
+      "price": 120,
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
     },
     {
@@ -1319,6 +1319,28 @@
       "quantity": 5,
       "price": 109.5,
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Jena Beasley",
+      "scientificName": "Erasmus Sanford",
+      "category": "Plante ornementale",
+      "exposition": "Mi-ombre",
+      "watering": "Faible",
+      "quantity": 906,
+      "price": 714,
+      "image": "",
+      "id": "90c136a7-8974-4d79-803d-421c5e1c8092"
+    },
+    {
+      "name": "aeah datterson",
+      "scientificName": "Ulla Norman",
+      "category": "Succulente",
+      "exposition": "Plein soleil",
+      "watering": "Faible",
+      "quantity": 146,
+      "price": 392,
+      "image": "",
+      "id": "e6fe7ed2-816e-43e5-962e-0fbd1ee53d83"
     }
   ]
 }

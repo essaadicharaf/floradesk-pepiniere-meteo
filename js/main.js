@@ -18,7 +18,7 @@ async function initInventory() {
     feedback.classList.remove("hidden");
     plants = await fetchPlants();
     const kpis = calculerKpis(plants);
-    renderPlants(plants);
+    applyFilters();
     renderKpis(kpis.totalReferences, kpis.totalQuantity, kpis.totalValue);
   } catch (error) {
     console.error("FloraDesk initialization failed:", error);
@@ -26,7 +26,7 @@ async function initInventory() {
     feedback.classList.remove("hidden");
   }
 }
-initInventory();
+
 // create new plants
 const plantForm = document.getElementById("plant-form");
 const plantId = document.getElementById("plant-id");
@@ -41,7 +41,6 @@ const plantImage = document.getElementById("plant-image");
 const submitPlantBtn = document.getElementById("submit-plant-btn");
 const cancelEditBtn = document.getElementById("cancel-edit-btn");
 //
-
 plantForm.addEventListener("submit", async (event) => {
   const plantSaveFeedback = document.getElementById("plant-save-feedback");
   event.preventDefault();
@@ -92,7 +91,7 @@ plantForm.addEventListener("submit", async (event) => {
       plants = [...plants, savedPlant];
     }
     const kpis = calculerKpis(plants);
-    renderPlants(plants);
+    applyFilters();
     renderKpis(kpis.totalReferences, kpis.totalQuantity, kpis.totalValue);
     plantForm.reset();
     plantId.value = "";
@@ -138,7 +137,6 @@ plantsGrid.addEventListener("click", async (e) => {
     plantImage.value = selectedPlant.image || "";
     submitPlantBtn.textContent = "Enregistrer la modification";
     cancelEditBtn.classList.remove("hidden");
-
     const formulairePlante = document.getElementById("formulaire-plante");
     formulairePlante.scrollIntoView({ behavior: "smooth", block: "start" });
     plantName.focus({ preventScroll: true });
@@ -147,14 +145,12 @@ plantsGrid.addEventListener("click", async (e) => {
   if (button.dataset.action === "delete") {
     if (!isLocal) return;
     const confirmed = window.confirm(`Supprimer « ${selectedPlant.name} » ?`);
-
     if (!confirmed) return;
-
     try {
       await deletePlant(id);
       plants = plants.filter((plant) => String(plant.id) !== id);
       const kpis = calculerKpis(plants);
-      renderPlants(plants);
+      applyFilters();
       renderKpis(kpis.totalReferences, kpis.totalQuantity, kpis.totalValue);
       deleteFeedback.textContent = "Plante supprimée.";
       deleteFeedback.classList.remove("hidden", "bg-red-50", "border-red-300", "text-red-800");
@@ -169,3 +165,45 @@ plantsGrid.addEventListener("click", async (e) => {
     }
   }
 });
+// search by name
+const searchInput = document.getElementById("search-input");
+const categoryFilter = document.getElementById("category-filter");
+const sortSelect = document.getElementById("sort-select");
+function applyFilters() {
+  const query = searchInput.value.trim().toLowerCase();
+  const selectedCategory = categoryFilter.value;
+  const filteredPlants = plants.filter((plant) => {
+    const name = plant.name.toLowerCase();
+    const scientificName = (plant.scientificName ?? "").toLowerCase();
+    const queryName = name.includes(query) || scientificName.includes(query);
+    const queryCategory = selectedCategory === "all" || plant.category === selectedCategory;
+
+    return queryName && queryCategory;
+  });
+  // sorting
+  const selectedSort = sortSelect.value;
+  if (selectedSort === "name-asc") {
+    filteredPlants.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  } else if (selectedSort === "name-desc") {
+    filteredPlants.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+  } else if (selectedSort === "price-asc") {
+    filteredPlants.sort((a, b) => a.price - b.price);
+  } else if (selectedSort === "price-desc") {
+    filteredPlants.sort((a, b) => b.price - a.price);
+  } else if (selectedSort === "quantity-asc") {
+    filteredPlants.sort((a, b) => a.quantity - b.quantity);
+  } else if (selectedSort === "quantity-desc") {
+    filteredPlants.sort((a, b) => b.quantity - a.quantity);
+  }
+  if (plants.length > 0 && filteredPlants.length === 0) {
+    renderPlants(filteredPlants, "Aucune plante ne correspond à votre recherche.");
+  } else {
+    renderPlants(filteredPlants);
+  }
+}
+searchInput.addEventListener("input", applyFilters);
+categoryFilter.addEventListener("change", applyFilters);
+sortSelect.addEventListener("change", applyFilters);
+
+//
+initInventory();

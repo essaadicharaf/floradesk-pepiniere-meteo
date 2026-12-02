@@ -88,16 +88,15 @@ function renderPlantCard(plant) {
   card.append(content, actions);
   return card;
 }
-export function renderPlants(plants) {
+export function renderPlants(plants, emptyMessage = "Aucune plante dans l’inventaire.") {
   const grid = document.getElementById("plants-grid");
   const cards = plants.map(renderPlantCard);
-
   grid.replaceChildren(...cards);
   document.getElementById("results-count").textContent =
     `${plants.length} ${plants.length === 1 ? "référence" : "références"}`;
   const feedback = document.getElementById("plants-feedback");
   if (plants.length === 0) {
-    feedback.textContent = "Aucune plante dans l’inventaire";
+    feedback.textContent = emptyMessage;
     feedback.classList.remove("hidden");
   } else {
     feedback.classList.add("hidden");
