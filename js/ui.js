@@ -109,3 +109,16 @@ export function renderKpis(referencesInStock, totalQuantity, totalValue) {
   quantity.textContent = totalQuantity;
   value.textContent = `${priceFormat.format(totalValue)} DH`;
 }
+// message erreur  in form plantes
+export function afficherErreurChamp(champ, message) {
+  const errorName = document.getElementById(`error-${champ}`);
+  const plantName = document.getElementById(`plant-${champ}`);
+  errorName.textContent = message ?? "";
+  if (message) {
+    errorName.classList.remove("hidden");
+    plantName.setAttribute("aria-invalid", "true");
+  } else {
+    errorName.classList.add("hidden");
+    plantName.setAttribute("aria-invalid", "false");
+  }
+}

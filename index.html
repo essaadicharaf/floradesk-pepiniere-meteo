@@ -112,7 +112,7 @@
       </div>
     </header>
     <!-- CONTENU PRINCIPAL -->
-    <main id="top" class="max-w-[1280px] mx-auto px-4 md:px-8 lg:px-12 w-full flex-1 py-6 md:py-10 space-y-10">
+    <main id="top" class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 w-full flex-1 py-6 md:py-10 space-y-10">
       <!-- Fil d'Ariane -->
       <nav aria-label="Fil d'Ariane" class="text-xs md:text-sm text-[#005F9E]">
         <ol class="flex items-center gap-2 flex-wrap">
@@ -171,7 +171,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6" aria-live="polite">
           <div class="ornate-frame bg-[#FFFFF0] p-5 flex items-center justify-between">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#005F9E]">Références </p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#005F9E]">Références</p>
               <p
                 id="kpi-references"
                 class="font-['Cormorant_Garamond',serif] text-3xl md:text-4xl font-bold text-[#008080] mt-1"
@@ -215,7 +215,7 @@
               </svg>
             </div>
           </div>
-          <div class="ornate-frame bg-gradient-to-br from-[#FFFFF0] to-[#FFFDD0] p-5 flex items-center justify-between">
+          <div class="ornate-frame bg-linear-to-br from-[#FFFFF0] to-[#FFFDD0] p-5 flex items-center justify-between">
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider text-[#800020]">Valeur de l'inventaire</p>
               <p
@@ -299,7 +299,7 @@
             >
               <div class="flex items-center gap-4">
                 <div
-                  class="w-12 h-12 rounded-full bg-gradient-to-br from-[#FFFDD0] to-[#E0B0FF]/35 border border-[#CFB53B] flex items-center justify-center text-[#008080] shrink-0"
+                  class="w-12 h-12 rounded-full bg-linear-to-br from-[#FFFDD0] to-[#E0B0FF]/35 border border-[#CFB53B] flex items-center justify-center text-[#008080] shrink-0"
                 >
                   <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path
@@ -334,7 +334,7 @@
       </section>
       <!-- Séparateur Floral Art Nouveau -->
       <div class="flex items-center justify-center gap-4" aria-hidden="true">
-        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#CFB53B] to-[#CFB53B]"></span>
+        <span class="h-px flex-1 bg-linear-to-r from-transparent via-[#CFB53B] to-[#CFB53B]"></span>
         <svg class="w-9 h-9 text-[#CFB53B]" viewBox="0 0 36 36" fill="none">
           <path
             d="M18 4C20.5 11 25 15.5 32 18C25 20.5 20.5 25 18 32C15.5 25 11 20.5 4 18C11 15.5 15.5 11 18 4Z"
@@ -344,7 +344,7 @@
           />
           <circle cx="18" cy="18" r="3" fill="#008080" />
         </svg>
-        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#CFB53B] to-[#CFB53B]"></span>
+        <span class="h-px flex-1 bbg-linear-to-r from-transparent via-[#CFB53B] to-[#CFB53B]"></span>
       </div>
       <!-- INVENTAIRE (RECHERCHE, FILTRES, TRI & CARTES) -->
       <section id="catalogue" aria-labelledby="catalogue-title" class="space-y-6">
@@ -429,13 +429,12 @@
         </div>
         <!-- Grille Responsive des Plantes -->
         <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-
       </section>
       <!-- FORMULAIRE CRUD ACCESSIBLE (AJOUT / MODIFICATION) -->
       <section
         id="formulaire-plante"
         aria-labelledby="form-title"
-        class="ornate-frame stained-glass-bg bg-gradient-to-br from-[#FFFFF0] via-[#FFFDD0]/70 to-[#E0B0FF]/15 p-6 md:p-8"
+        class="ornate-frame stained-glass-bg bg-linear-to-br from-[#FFFFF0] via-[#FFFDD0]/70 to-[#E0B0FF]/15 p-6 md:p-8"
       >
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#CFB53B]/70 pb-4 mb-6">
           <div>
@@ -536,6 +535,25 @@
             </select>
             <p id="error-exposition" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
           </div>
+          <!-- Arrosage -->
+          <div class="space-y-1.5">
+            <label for="plant-watering" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
+              Arrosage
+            </label>
+            <select
+              id="plant-watering"
+              name="watering"
+              aria-invalid="false"
+              aria-describedby="error-watering"
+              class="nouveau-input w-full bg-[#FFFFF0] rounded-xl py-2.5 px-3.5 text-sm text-[#1A2626]"
+            >
+              <option value="">Choisir la fréquence d’arrosage</option>
+              <option value="Faible">Faible</option>
+              <option value="Modéré">Modéré</option>
+              <option value="Fréquent">Fréquent</option>
+            </select>
+            <p id="error-watering" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
+          </div>
           <!-- Quantité -->
           <div class="space-y-1.5">
             <label for="plant-quantity" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
@@ -575,7 +593,7 @@
             <p id="error-price" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
           </div>
           <!-- URL Image (Optionnelle) -->
-          <div class="md:col-span-2 lg:col-span-3 space-y-1.5">
+          <div class="space-y-1.5 lg:col-span-2">
             <label for="plant-image" class="block text-xs font-bold uppercase tracking-wider text-[#008080]">
               URL de l'image (optionnel)
             </label>
@@ -590,8 +608,14 @@
             />
             <p id="error-image" class="text-xs text-[#800020] font-semibold hidden" aria-live="polite"></p>
           </div>
+          <!-- text feedback test validation -->
+          <span
+            id="plant-save-feedback"
+            class="hidden col-span-full rounded-lg border px-4 py-3 text-sm font-medium"
+            role="status"
+          ></span>
           <!-- Bouton Submit -->
-          <div class="md:col-span-2 lg:col-span-3 pt-2 flex justify-end">
+          <div class="col-span-full pt-2 flex justify-end">
             <button
               type="submit"
               id="submit-plant-btn"
@@ -604,9 +628,7 @@
       </section>
     </main>
     <footer class="border-t-2 border-[#CFB53B] bg-[#008080] text-[#FFFFF0] mt-12 pt-8 pb-6 text-xs">
-      <div
-        class="max-w-[1280px] mx-auto px-4 md:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4"
-      >
+      <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-2.5">
           <span class="w-3 h-3 rotate-45 bg-[#CFB53B] border border-[#FFFFF0] inline-block"></span>
           <span class="font-['Cormorant_Garamond',serif] font-bold text-lg text-[#FFFFF0] tracking-wide">
