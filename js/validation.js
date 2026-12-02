@@ -4,6 +4,7 @@ export function validerPlante(donnees) {
     quantity: /^\d+$/,
     price: /^\d+([.,]\d{1,2})?$/,
     image: /^https?:\/\/\S+\.(jpe?g|png|webp|gif|svg)$/i,
+    unsplash: /^https:\/\/images\.unsplash\.com\/photo-[a-z0-9-]+(?:\?\S+)?$/i,
   };
   const erreurs = {};
   const cleanName = donnees.name.trim();
@@ -20,8 +21,8 @@ export function validerPlante(donnees) {
   if (!regex.price.test(cleanPrice) || priceValue <= 0) {
     erreurs.price = "Saisissez un prix supérieur à 0 avec au maximum deux décimales.";
   }
-  if (cleanImage !== "" && !regex.image.test(cleanImage)) {
-    erreurs.image = "Saisissez une URL commençant par http:// ou https:// et se terminant par une extension d’image.";
+  if (cleanImage !== "" && !regex.image.test(cleanImage) && !regex.unsplash.test(cleanImage)) {
+    erreurs.image = "Saisissez une URL d’image avec une extension ou un lien Unsplash valide.";
   }
   if (donnees.category.trim() === "") {
     erreurs.category = "Veuillez choisir une catégorie";
