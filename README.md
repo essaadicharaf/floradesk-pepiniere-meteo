@@ -14,6 +14,8 @@ Application web de gestion du stock d’une pépinière, réalisée avec HTML, T
 
 La démo GitHub Pages permet de consulter l’inventaire publié. En local, les ajouts et modifications sont enregistrés dans `data/plants.json` via JSON Server et sont conservés après rechargement.
 
+- **Météo locale** — Recherche d’une ville marocaine via Open-Meteo, affichage de la température, du vent et des précipitations, conseil d’arrosage et mémorisation de la dernière ville consultée.
+
 ## Lancer le projet en local
 
 1. Installer les dépendances et générer le CSS depuis la racine du projet.
