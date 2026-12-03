@@ -1319,6 +1319,17 @@
       "quantity": 5,
       "price": 109.5,
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Menthe Verte",
+      "scientificName": "",
+      "category": "Plante ornementale",
+      "exposition": "Ombre",
+      "watering": "",
+      "quantity": 4,
+      "price": 15,
+      "image": "",
+      "id": "877508c6-de7b-4054-bd49-d61b7b842046"
     }
   ]
 }

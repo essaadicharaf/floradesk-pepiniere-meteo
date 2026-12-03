@@ -45,7 +45,18 @@ const plantPrice = document.getElementById("plant-price");
 const plantImage = document.getElementById("plant-image");
 const submitPlantBtn = document.getElementById("submit-plant-btn");
 const cancelEditBtn = document.getElementById("cancel-edit-btn");
-//
+//validation inputs
+const champsValides = ["name", "category", "exposition", "quantity", "price", "image"];
+
+plantForm.addEventListener("input", (event) => {
+  const champ = event.target.name;
+  if (!champsValides.includes(champ)) return;
+
+  const donnees = Object.fromEntries(new FormData(plantForm));
+  const erreurs = validerPlante(donnees);
+  afficherErreurChamp(champ, erreurs[champ]);
+});
+//validation form
 plantForm.addEventListener("submit", async (event) => {
   const plantSaveFeedback = document.getElementById("plant-save-feedback");
   event.preventDefault();
