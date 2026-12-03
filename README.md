@@ -1,16 +1,19 @@
 # FloraDesk — Gestion de pépinière et météo agricole
 
-FloraDesk est une application web responsive qui permet de gérer l’inventaire d’une pépinière et de consulter la météo locale pour adapter l’arrosage.
+FloraDesk est une application web responsive qui aide une pépinière à suivre son stock et à adapter l’arrosage aux conditions météo locales. Le tableau de bord présente l’état de l’inventaire, tandis que le catalogue permet de retrouver et de gérer les fiches des plantes.
 
-[Démo GitHub Pages](https://essaadicharaf.github.io/floradesk-pepiniere-meteo/) · [Dépôt GitHub](https://github.com/essaadicharaf/floradesk-pepiniere-meteo)
+[Démo en ligne](https://essaadicharaf.github.io/floradesk-pepiniere-meteo/) · [Dépôt GitHub](https://github.com/essaadicharaf/floradesk-pepiniere-meteo)
 
 ## Fonctionnalités
 
-- **Tableau de bord** — Nombre de références, quantité totale en stock et valeur de l’inventaire en dirhams.
-- **Inventaire** — Cartes chargées depuis `data/plants.json`, badge « Stock critique » pour une quantité inférieure ou égale à 5, recherche par nom courant ou scientifique, filtre par catégorie et tri par nom, prix ou quantité.
-- **Gestion du stock en local** — Ajout, formulaire de modification prérempli, annulation de la modification et suppression avec confirmation dans une fenêtre HTML. Les cartes et les indicateurs se mettent à jour sans recharger la page.
-- **Validation** — Messages associés aux champs, contrôle pendant la saisie et à l’envoi du formulaire, avec expressions régulières pour le nom, la quantité, le prix et l’URL de l’image.
-- **Météo** — Recherche d’une ville marocaine avec Open-Meteo, affichage de la température, du vent et des précipitations, conseil d’arrosage, indicateur de chargement et messages d’erreur. La dernière ville consultée est mémorisée dans le navigateur.
+| Module | Fonctionnalités |
+| --- | --- |
+| Tableau de bord | Nombre de références, quantité totale et valeur du stock en dirhams. |
+| Catalogue | Recherche par nom courant ou scientifique, filtre par catégorie et tri par nom, prix ou quantité. Un message s’affiche quand la recherche ne renvoie aucun résultat. |
+| Gestion du stock | Ajout, modification via un formulaire prérempli et suppression avec confirmation. Les cartes et les indicateurs se mettent à jour sans rechargement. |
+| Stock critique | Un badge signale les plantes dont la quantité est inférieure ou égale à 5. |
+| Validation du formulaire | Contrôles pendant la saisie et à l’enregistrement, avec messages sous les champs. Un nom courant déjà utilisé est refusé, et chaque plante peut conserver son nom lors d’une modification. |
+| Météo agricole | Recherche d’une ville marocaine, température, vent, précipitations et conseil d’arrosage. L’interface indique le chargement et signale les erreurs. Le navigateur mémorise la dernière ville consultée. |
 
 ## Captures d’écran
 
@@ -18,19 +21,21 @@ FloraDesk est une application web responsive qui permet de gérer l’inventaire
 
 ![Widget météo affichant la température, le vent et les précipitations à Safi](docs/screenshots/meteo-safi.webp)
 
-### Alerte de stock critique
+### Carte avec alerte de stock critique
 
 ![Carte de Menthe Verte avec un stock de 4 et le badge Stock critique](docs/screenshots/stock-critique.webp)
 
 ## Technologies
 
-HTML5, CSS, Tailwind CSS 4, JavaScript Vanilla, Fetch API, Open-Meteo, localStorage, JSON Server et GitHub Pages.
+**Interface** · HTML5, CSS et Tailwind CSS 4  
+**Logique** · JavaScript Vanilla avec modules ES, Fetch API et localStorage  
+**Données et services** · JSON Server, Open-Meteo et GitHub Pages
 
-## Lancement en local
+## Lancer le projet en local
 
-Prérequis si vous souhaitez modifier l’inventaire ou reconstruire le CSS : Node.js et npm.
+Installez **Node.js** et **npm** pour compiler les styles et lancer JSON Server. Les étapes ci-dessous utilisent **Live Server** pour servir la page.
 
-1. Clonez le dépôt, puis installez les dépendances et générez le CSS.
+1. Clonez le dépôt, installez les dépendances et générez le CSS.
 
    ```bash
    git clone https://github.com/essaadicharaf/floradesk-pepiniere-meteo.git
@@ -39,19 +44,33 @@ Prérequis si vous souhaitez modifier l’inventaire ou reconstruire le CSS : No
    npm run build
    ```
 
-2. Dans un terminal à la racine du projet, lancez JSON Server pour activer l’ajout, la modification et la suppression.
+2. Lancez JSON Server depuis la racine du projet et laissez le terminal ouvert.
 
    ```bash
    npx json-server@0.17.4 --watch data/plants.json --port 3000
    ```
 
-3. Ouvrez `index.html` avec Live Server sur `localhost` ou `127.0.0.1`. Laissez JSON Server tourner pendant vos essais. Une connexion Internet est nécessaire pour la météo.
+3. Ouvrez `index.html` avec Live Server sur `http://localhost:5500` ou `http://127.0.0.1:5500`, selon l’adresse affichée par l’extension. Une connexion Internet est nécessaire pour interroger Open-Meteo.
 
-En local, JSON Server écrit les changements d’inventaire dans `data/plants.json`. Sur GitHub Pages, l’inventaire publié est consultable en lecture seule et la météo reste disponible.
+En développement, `npm run watch` régénère le CSS à chaque modification. En local, JSON Server enregistre les opérations d’inventaire dans `data/plants.json`. Sur GitHub Pages, l’inventaire publié est consultable en lecture seule et le widget météo reste utilisable.
 
-## Scénario de vérification
+## Organisation du code
 
-1. Ajoutez « Menthe Verte » à 15 DH avec un stock de 8. Vérifiez la nouvelle carte ainsi que l’augmentation de 8 unités et de 120 DH sur le tableau de bord.
-2. Modifiez le stock à 4. Vérifiez l’apparition du badge « Stock critique », puis testez l’annulation et la confirmation de la suppression.
-3. Recherchez `xyz123` pour vérifier le message de liste vide. Effacez la recherche, choisissez une catégorie et triez par prix décroissant.
-4. Consultez la météo de Safi, puis rechargez la page pour vérifier que la ville réapparaît dans le champ. Essayez une nouvelle recherche en mode hors connexion pour vérifier le message d’erreur.
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | Structure de la page, tableau de bord, catalogue et formulaires. |
+| `js/main.js` | État de l’inventaire, calcul des indicateurs et gestion des interactions. |
+| `js/api.js` | Chargement du JSON et requêtes vers JSON Server et Open-Meteo. |
+| `js/ui.js` | Rendu des cartes, des indicateurs et des messages de validation. |
+| `js/validation.js` | Règles de validation du formulaire. |
+| `data/plants.json` | Inventaire initial et données mises à jour par JSON Server en local. |
+
+## Vérifier le projet
+
+- **Inventaire** — Ajoutez une plante de test à 15 DH avec 8 unités. Le stock augmente de 8 unités et sa valeur de 120 DH. Ramenez la quantité à 4, vérifiez le badge, puis testez l’annulation et la confirmation de la suppression.
+- **Validation** — Essayez un nom vide, un prix de `-20` ou le nom d’une plante déjà présente. Vérifiez les messages du formulaire avant l’enregistrement.
+- **Recherche** — Recherchez `xyz123`, puis testez un filtre de catégorie associé à un tri par prix décroissant.
+- **Météo** — Consultez Safi, puis Berkane. Rechargez la page pour vérifier que la dernière ville revient dans le champ. En mode hors connexion, relancez une recherche pour vérifier le message d’erreur et la réactivation du bouton.
+- **Interface** — Vérifiez la page à 375, 768 et 1440 px. Utilisez Tab pour parcourir le formulaire et Échap pour fermer la fenêtre de confirmation.
+
+Projet individuel réalisé par **Charaf Eddine Essaadi** dans le cadre de la formation DWWM à YouCode.
