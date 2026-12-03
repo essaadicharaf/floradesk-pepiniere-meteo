@@ -54,8 +54,22 @@ plantForm.addEventListener("input", (event) => {
 
   const donnees = Object.fromEntries(new FormData(plantForm));
   const erreurs = validerPlante(donnees);
+  if (champ === "name") verifierNomUnique(donnees, erreurs);
   afficherErreurChamp(champ, erreurs[champ]);
 });
+//
+function verifierNomUnique(donnees, erreurs) {
+  if (erreurs.name) return;
+
+  const nom = donnees.name.trim().toLowerCase();
+  const idEnCours = plantId.value;
+
+  const nomExiste = plants.some((plant) => String(plant.id) !== idEnCours && plant.name.trim().toLowerCase() === nom);
+
+  if (nomExiste) {
+    erreurs.name = "Une plante porte déjà ce nom.";
+  }
+}
 //validation form
 plantForm.addEventListener("submit", async (event) => {
   const plantSaveFeedback = document.getElementById("plant-save-feedback");
@@ -74,6 +88,8 @@ plantForm.addEventListener("submit", async (event) => {
     image: plantImage.value.trim(),
   };
   const erreurs = validerPlante(newPlant);
+  verifierNomUnique(newPlant, erreurs);
+
   afficherErreurChamp("name", erreurs.name);
   afficherErreurChamp("quantity", erreurs.quantity);
   afficherErreurChamp("category", erreurs.category);
