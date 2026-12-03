@@ -133,6 +133,18 @@ cancelEditBtn.addEventListener("click", () => {
 // edit + delete plant
 const plantsGrid = document.getElementById("plants-grid");
 const deleteFeedback = document.getElementById("plant-delete-feedback");
+const deleteDialog = document.getElementById("plant-delete-dialog");
+const deleteMessage = document.getElementById("plant-delete-message");
+
+function confirmerSuppression(nom) {
+  deleteMessage.textContent = `Supprimer « ${nom} » de l’inventaire ?`;
+  deleteDialog.returnValue = "";
+  deleteDialog.showModal();
+
+  return new Promise((resolve) => {
+    deleteDialog.addEventListener("close", () => resolve(deleteDialog.returnValue === "confirm"), { once: true });
+  });
+}
 plantsGrid.addEventListener("click", async (e) => {
   const button = e.target.closest("[data-action]");
   if (button === null) return;
@@ -160,7 +172,7 @@ plantsGrid.addEventListener("click", async (e) => {
   //delete
   if (button.dataset.action === "delete") {
     if (!isLocal) return;
-    const confirmed = window.confirm(`Supprimer « ${selectedPlant.name} » ?`);
+    const confirmed = await confirmerSuppression(selectedPlant.name);
     if (!confirmed) return;
     try {
       await deletePlant(id);

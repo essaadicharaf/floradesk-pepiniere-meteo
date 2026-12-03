@@ -632,6 +632,33 @@
           </div>
         </form>
       </section>
+      <dialog
+        id="plant-delete-dialog"
+        aria-labelledby="plant-delete-title"
+        aria-describedby="plant-delete-message"
+        class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-[#CFB53B] bg-[#FFFFF0] p-5 text-[#1A2626] shadow-xl backdrop:bg-black/50"
+      >
+        <h2 id="plant-delete-title" class="text-xl font-bold text-[#800020]">Supprimer la plante</h2>
+        <p id="plant-delete-message" class="mt-2 text-sm"></p>
+
+        <form method="dialog" class="mt-5 flex flex-wrap justify-end gap-2">
+          <button
+            type="submit"
+            value="cancel"
+            autofocus
+            class="rounded-lg border border-[#CFB53B] px-4 py-2 text-sm font-semibold"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            value="confirm"
+            class="rounded-lg bg-[#800020] px-4 py-2 text-sm font-semibold text-white"
+          >
+            Supprimer
+          </button>
+        </form>
+      </dialog>
     </main>
     <footer class="border-t-2 border-[#CFB53B] bg-[#008080] text-[#FFFFF0] mt-12 pt-8 pb-6 text-xs">
       <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -645,6 +672,7 @@
         <p class="text-[#FFFDD0]/85 text-center">Copyright &copy; 2026 &bull; FloraDesk .</p>
       </div>
     </footer>
+
     <script type="module" src="js/main.js"></script>
   </body>
 </html>
