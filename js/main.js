@@ -1,6 +1,12 @@
-import { createPlant, deletePlant, fetchPlants, updatePlant } from "./api.js";
+import { createPlant, deletePlant, fetchPlants, fetchWeather, findCity, updatePlant } from "./api.js";
 import { afficherErreurChamp, renderKpis, renderPlants } from "./ui.js";
 import { validerPlante } from "./validation.js";
+const mobileNav = document.getElementById("mobile-nav");
+mobileNav?.querySelector("nav")?.addEventListener("click", (event) => {
+  if (event.target.closest("a[href^='#']")) {
+    mobileNav.open = false;
+  }
+});
 let plants = [];
 const hostname = window.location.hostname;
 const isLocal = hostname === "localhost" || hostname === "127.0.0.1";
@@ -26,7 +32,6 @@ async function initInventory() {
     feedback.classList.remove("hidden");
   }
 }
-
 // create new plants
 const plantForm = document.getElementById("plant-form");
 const plantId = document.getElementById("plant-id");
@@ -177,7 +182,6 @@ function applyFilters() {
     const scientificName = (plant.scientificName ?? "").toLowerCase();
     const queryName = name.includes(query) || scientificName.includes(query);
     const queryCategory = selectedCategory === "all" || plant.category === selectedCategory;
-
     return queryName && queryCategory;
   });
   // sorting
@@ -204,6 +208,62 @@ function applyFilters() {
 searchInput.addEventListener("input", applyFilters);
 categoryFilter.addEventListener("change", applyFilters);
 sortSelect.addEventListener("change", applyFilters);
-
+//weather
+const weatherForm = document.getElementById("weather-form");
+const cityInput = document.getElementById("city-input");
+const btnVerify = document.getElementById("btn-verify");
+const weatherError = document.getElementById("weather-error");
+const lastCity = localStorage.getItem("floradesk-weather-city");
+if (lastCity) {
+  cityInput.value = lastCity;
+}
+weatherForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const city = cityInput.value.trim().toLowerCase();
+  if (city === "") {
+    weatherError.textContent = "Veuillez saisir une ville";
+    weatherError.classList.remove("hidden");
+    cityInput.setAttribute("aria-invalid", "true");
+    return;
+  }
+  weatherError.textContent = "";
+  weatherError.classList.add("hidden");
+  cityInput.setAttribute("aria-invalid", "false");
+  btnVerify.disabled = true;
+  btnVerify.textContent = "Chargement…";
+  try {
+    const results = await findCity(city);
+    if (results.length === 0) {
+      weatherError.textContent = "Ville introuvable.";
+      weatherError.classList.remove("hidden");
+      return;
+    }
+    const selectedCity = results[0];
+    const weather = await fetchWeather(selectedCity.latitude, selectedCity.longitude);
+    // console.log(weather);
+    document.getElementById("weather-temperature").textContent = `${weather.temperature_2m} °C`;
+    document.getElementById("weather-city").textContent = selectedCity.name;
+    document.getElementById("weather-details").textContent =
+      `Vent : ${weather.wind_speed_10m} km/h · Précipitations : ${weather.precipitation} mm`;
+    let conseil;
+    if (weather.precipitation > 0) {
+      conseil = "Il pleut. Vérifiez l’humidité du sol avant d’arroser.";
+    } else if (weather.temperature_2m >= 30) {
+      conseil = "Forte chaleur. Vérifiez le sol des plantes à arrosage fréquent.";
+    } else {
+      conseil = "Vérifiez l’humidité du sol avant le prochain arrosage.";
+    }
+    document.getElementById("weather-advice").textContent = conseil;
+    // save in local storage
+    localStorage.setItem("floradesk-weather-city", selectedCity.name);
+  } catch (error) {
+    console.error(error);
+    weatherError.textContent = "Impossible de charger la météo.";
+    weatherError.classList.remove("hidden");
+  } finally {
+    btnVerify.disabled = false;
+    btnVerify.textContent = "Vérifier";
+  }
+});
 //
 initInventory();

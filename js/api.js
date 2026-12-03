@@ -34,5 +34,34 @@ export async function deletePlant(id) {
   if (!response.ok) {
     throw new Error(`Impossible de supprimer la plante ${response.status}`);
   }
- 
+}
+// api weather
+export async function findCity(city) {
+  const params = new URLSearchParams({ name: city, countryCode: "MA" });
+  const url = `https://geocoding-api.open-meteo.com/v1/search?${params}`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to search city ${response.status}`);
+  }
+  const data = await response.json();
+  // console.log(data);
+  return data.results ?? [];
+}
+export async function fetchWeather(latitude, longitude) {
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+    current: "temperature_2m,wind_speed_10m,precipitation",
+  });
+
+  const url = `https://api.open-meteo.com/v1/forecast?${params}`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Impossible de récupérer la météo : HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data.current;
 }
