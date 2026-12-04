@@ -13,7 +13,7 @@ FloraDesk est une application web responsive qui aide une pépinière à suivre 
 | Gestion du stock | Ajout, modification via un formulaire prérempli et suppression avec confirmation. Les cartes et les indicateurs se mettent à jour sans rechargement. |
 | Stock critique | Un badge signale les plantes dont la quantité est inférieure ou égale à 5. |
 | Validation du formulaire | Contrôles pendant la saisie et à l’enregistrement, avec messages sous les champs. Un nom courant déjà utilisé est refusé, et chaque plante peut conserver son nom lors d’une modification. |
-| Météo agricole | Recherche d’une ville marocaine, température, vent, précipitations et conseil d’arrosage. L’interface indique le chargement et signale les erreurs. Le navigateur mémorise la dernière ville consultée. |
+| Météo agricole | Recherche d’une ville marocaine, température, vent, précipitations et conseil d’arrosage. L’interface indique le chargement et signale les erreurs. La dernière recherche météo réussie est enregistrée dans `localStorage`. Après rechargement, FloraDesk réaffiche la ville, la température, le vent, les précipitations et le conseil d’arrosage sans envoyer une nouvelle requête. |
 
 ## Captures d’écran
 
