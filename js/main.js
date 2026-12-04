@@ -1,4 +1,5 @@
 import { createPlant, deletePlant, fetchPlants, fetchWeather, findCity, updatePlant } from "./api.js";
+import { getLastWeather, saveLastWeather } from "./storage.js";
 import { afficherErreurChamp, renderKpis, renderPlants } from "./ui.js";
 import { validerPlante } from "./validation.js";
 const mobileNav = document.getElementById("mobile-nav");
@@ -47,11 +48,9 @@ const submitPlantBtn = document.getElementById("submit-plant-btn");
 const cancelEditBtn = document.getElementById("cancel-edit-btn");
 //validation inputs
 const champsValides = ["name", "category", "exposition", "quantity", "price", "image"];
-
 plantForm.addEventListener("input", (event) => {
   const champ = event.target.name;
   if (!champsValides.includes(champ)) return;
-
   const donnees = Object.fromEntries(new FormData(plantForm));
   const erreurs = validerPlante(donnees);
   if (champ === "name") verifierNomUnique(donnees, erreurs);
@@ -60,12 +59,9 @@ plantForm.addEventListener("input", (event) => {
 //
 function verifierNomUnique(donnees, erreurs) {
   if (erreurs.name) return;
-
   const nom = donnees.name.trim().toLowerCase();
   const idEnCours = plantId.value;
-
   const nomExiste = plants.some((plant) => String(plant.id) !== idEnCours && plant.name.trim().toLowerCase() === nom);
-
   if (nomExiste) {
     erreurs.name = "Une plante porte déjà ce nom.";
   }
@@ -89,7 +85,6 @@ plantForm.addEventListener("submit", async (event) => {
   };
   const erreurs = validerPlante(newPlant);
   verifierNomUnique(newPlant, erreurs);
-
   afficherErreurChamp("name", erreurs.name);
   afficherErreurChamp("quantity", erreurs.quantity);
   afficherErreurChamp("category", erreurs.category);
@@ -151,12 +146,10 @@ const plantsGrid = document.getElementById("plants-grid");
 const deleteFeedback = document.getElementById("plant-delete-feedback");
 const deleteDialog = document.getElementById("plant-delete-dialog");
 const deleteMessage = document.getElementById("plant-delete-message");
-
 function confirmerSuppression(nom) {
   deleteMessage.textContent = `Supprimer « ${nom} » de l’inventaire ?`;
   deleteDialog.returnValue = "";
   deleteDialog.showModal();
-
   return new Promise((resolve) => {
     deleteDialog.addEventListener("close", () => resolve(deleteDialog.returnValue === "confirm"), { once: true });
   });
@@ -252,9 +245,17 @@ const weatherForm = document.getElementById("weather-form");
 const cityInput = document.getElementById("city-input");
 const btnVerify = document.getElementById("btn-verify");
 const weatherError = document.getElementById("weather-error");
-const lastCity = localStorage.getItem("floradesk-weather-city");
-if (lastCity) {
-  cityInput.value = lastCity;
+function afficherMeteo(resultat) {
+  document.getElementById("weather-city").textContent = resultat.city;
+  document.getElementById("weather-temperature").textContent = `${resultat.temperature} °C`;
+  document.getElementById("weather-details").textContent =
+    `Vent : ${resultat.wind} km/h · Précipitations : ${resultat.precipitation} mm`;
+  document.getElementById("weather-advice").textContent = resultat.advice;
+}
+const resultatSauvegarde = getLastWeather();
+if (resultatSauvegarde) {
+  cityInput.value = resultatSauvegarde.city;
+  afficherMeteo(resultatSauvegarde);
 }
 weatherForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -280,10 +281,6 @@ weatherForm.addEventListener("submit", async (e) => {
     const selectedCity = results[0];
     const weather = await fetchWeather(selectedCity.latitude, selectedCity.longitude);
     // console.log(weather);
-    document.getElementById("weather-temperature").textContent = `${weather.temperature_2m} °C`;
-    document.getElementById("weather-city").textContent = selectedCity.name;
-    document.getElementById("weather-details").textContent =
-      `Vent : ${weather.wind_speed_10m} km/h · Précipitations : ${weather.precipitation} mm`;
     let conseil;
     if (weather.precipitation > 0) {
       conseil = "Il pleut. Vérifiez l’humidité du sol avant d’arroser.";
@@ -292,9 +289,17 @@ weatherForm.addEventListener("submit", async (e) => {
     } else {
       conseil = "Vérifiez l’humidité du sol avant le prochain arrosage.";
     }
-    document.getElementById("weather-advice").textContent = conseil;
+
     // save in local storage
-    localStorage.setItem("floradesk-weather-city", selectedCity.name);
+    const resultat = {
+      city: selectedCity.name,
+      temperature: weather.temperature_2m,
+      wind: weather.wind_speed_10m,
+      precipitation: weather.precipitation,
+      advice: conseil,
+    };
+    afficherMeteo(resultat);
+    saveLastWeather(resultat);
   } catch (error) {
     console.error(error);
     weatherError.textContent = "Impossible de charger la météo.";
